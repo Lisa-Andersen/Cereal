@@ -17,6 +17,21 @@
   }
 }
 
+.backend-output {
+  box-sizing: border-box;
+  width: min(100% - 40px, 720px);
+  max-height: 360px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .hero {
   position: relative;
 
