@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
@@ -6,8 +7,28 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [weatherData, setWeatherData] = useState<unknown>()
+  const [isLoading, setIsLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const fetchData = async () => {
+    setIsLoading(true)
+    setErrorMessage(null)
+    setWeatherData(undefined)
+
+    try {
+      const response = await axios.get<unknown>('https://localhost:7242/weatherforecast')
+      setWeatherData(response.data)
+    } catch (error: unknown) {
+      console.error('Error fetching data:', error)
+      setErrorMessage(error instanceof Error ? error.message : String(error))
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
+
     <>
       <section id="center">
         <div className="hero">
@@ -28,6 +49,15 @@ function App() {
         >
           Count is {count}
         </button>
+        <button type="button" className="counter" onClick={fetchData} disabled={isLoading}>
+          {isLoading ? 'Loading forecast...' : 'Get weather forecast'}
+        </button>
+        {errorMessage && <p role="alert">Could not load forecast: {errorMessage}</p>}
+        {weatherData !== undefined && (
+          <pre className="backend-output" aria-live="polite">
+            {JSON.stringify(weatherData, null, 2)}
+          </pre>
+        )}
       </section>
 
       <div className="ticks"></div>
