@@ -1,5 +1,8 @@
-var builder = WebApplication.CreateBuilder(args);
+using DotNetEnv;
+using CerialBackend.DataBase;
+using Microsoft.EntityFrameworkCore;
 
+var builder = WebApplication.CreateBuilder(args);
 
 // Adding CORS
 builder.Services.AddCors(o =>
@@ -13,9 +16,18 @@ builder.Services.AddCors(o =>
         });
 });
 
-// Add services to the container.
+// Load environment variables from .env
+Env.Load();
 
+// Add services to the container.
+String connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ??
+    throw new InvalidOperationException("DB_CONNECTION_STRING environment variable is not set.");
+builder.Services.AddDbContext<CerialDBContext>(options =>
+    options.UseNpgsql(
+        connectionString
+        ));
 builder.Services.AddControllers();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -34,5 +46,17 @@ app.UseCors("frontEnd");
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Check if the database can be connected to
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<CerialDBContext>();
+
+    if (!await db.Database.CanConnectAsync())
+    {
+        throw new InvalidOperationException(
+            "The application could not connect to the configured database.");
+    }
+}
 
 app.Run();
