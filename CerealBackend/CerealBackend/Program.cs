@@ -1,4 +1,5 @@
 using DotNetEnv;
+using CerealBackend.Services;
 using CerealBackend.DataBase;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,6 +33,10 @@ builder.Services.AddDbContext<CerealDBContext>(options =>
 builder.Services.AddOpenApi();
 
 builder.Services.AddControllers();
+
+// Register services:
+var services = builder.Services;
+services.AddScoped<ICerealProductService, CerealProductService>();
 
 // --- Creating the application ---
 var app = builder.Build();
