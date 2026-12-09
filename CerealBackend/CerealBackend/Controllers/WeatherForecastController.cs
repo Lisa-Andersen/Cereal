@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace CerialBackend.Controllers
+namespace CerealBackend.Controllers
 {
     [ApiController]
     [Route("[controller]")]

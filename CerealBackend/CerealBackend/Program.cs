@@ -1,5 +1,5 @@
 using DotNetEnv;
-using CerialBackend.DataBase;
+using CerealBackend.DataBase;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,7 +22,7 @@ Env.Load();
 // Add services to the container.
 String connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ??
     throw new InvalidOperationException("DB_CONNECTION_STRING environment variable is not set.");
-builder.Services.AddDbContext<CerialDBContext>(options =>
+builder.Services.AddDbContext<CerealDBContext>(options =>
     options.UseNpgsql(
         connectionString
         ));
@@ -50,7 +50,7 @@ app.MapControllers();
 // Check if the database can be connected to
 await using (var scope = app.Services.CreateAsyncScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<CerialDBContext>();
+    var db = scope.ServiceProvider.GetRequiredService<CerealDBContext>();
 
     if (!await db.Database.CanConnectAsync())
     {

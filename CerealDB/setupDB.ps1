@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$envFile = Join-Path $PSScriptRoot '..\CerialBackend\CerialBackend\.env'
+$envFile = Join-Path $PSScriptRoot '..\CerealBackend\CerealBackend\.env'
 $csvFile = Join-Path $PSScriptRoot 'cereal.csv'
 
 $psqlPath = Join-Path $env:ProgramFiles 'PostgreSQL\18\bin\psql.exe'

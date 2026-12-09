@@ -1,4 +1,4 @@
-namespace CerialBackend
+namespace CerealBackend
 {
     public class WeatherForecast
     {
