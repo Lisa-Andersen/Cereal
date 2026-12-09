@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// --- Adding services to the container ---
 // Adding CORS
 builder.Services.AddCors(o =>
 {
@@ -19,18 +20,20 @@ builder.Services.AddCors(o =>
 // Load environment variables from .env
 Env.Load();
 
-// Add services to the container.
+// Add database context with connection string from environment variable
 String connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ??
     throw new InvalidOperationException("DB_CONNECTION_STRING environment variable is not set.");
 builder.Services.AddDbContext<CerealDBContext>(options =>
     options.UseNpgsql(
         connectionString
         ));
-builder.Services.AddControllers();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddControllers();
+
+// --- Creating the application ---
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
