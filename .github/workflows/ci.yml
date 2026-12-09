@@ -38,14 +38,14 @@ jobs:
         run: dotnet build CerealBackend/CerealBackend/CerealBackend.csproj --no-restore --configuration Release
 
       - name: Test backend
-        run: dotnet test CerealBackend/CerealBackend.Test/CerealBackend.Test.csproj --no-restore --configuration Release --collect:"XPlat Code Coverage" --results-directory CerealBackend/TestResults
+        run: dotnet test CerealBackend/CerealBackend.Test/CerealBackend.Test.csproj --no-restore --configuration Release --collect "XPlat Code Coverage" --results-directory ./CerealBackend/TestResults
 
       - name: Upload backend coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: backend-coverage
-          path: CerealBackend/TestResults/**/coverage.cobertura.xml
+          path: CerealBackend/TestResults
           if-no-files-found: error
 
   frontend:
