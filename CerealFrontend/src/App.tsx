@@ -2,16 +2,24 @@ import { useState } from 'react'
 import { getCerealProducts } from './features/cereals/api/cerealsApi'
 import { CerealTable } from './features/cereals/components/CerealTable'
 import type { CerealProduct } from './features/cereals/types'
+import type { FilterCriteria } from './features/filterDialog/filtering.types'
 import './App.css'
 import { Modal } from './features/filterDialog/components/Modal'
 import { useModal } from './features/filterDialog/hooks/modal'
+
 
 function App() {
   const [count, setCount] = useState(0)
   const [cerealProducts, setCerealProducts] = useState<CerealProduct[] | null>(null)
   const [isLoadingCereals, setIsLoadingCereals] = useState(false)
   const [cerealError, setCerealError] = useState<string | null>(null)
+  const [filterOptions, setSubmittedFilter] = useState<FilterCriteria | null>(null)
 
+  
+  // Before return:
+  const availableManufacturerIds = Array.from(
+    new Set([1,2,3,4]),
+    ).sort((a, b) => a - b)
 
   const fetchCerealProducts = async () => {
     setIsLoadingCereals(true)
@@ -41,6 +49,7 @@ function App() {
         </div>
         <button
           type="button"
+          className="counter"
           onClick={() => filterDialog.openFilterDialog()}
         >
           Set a filter
@@ -48,6 +57,9 @@ function App() {
         <Modal
           isOpen={filterDialog.isOpen}
           onClose={filterDialog.closeFilterDialog}
+          availableManufacturerIds={availableManufacturerIds}
+          initialCriteria={filterOptions}
+          onSet={setSubmittedFilter}
         />
 
         <button
