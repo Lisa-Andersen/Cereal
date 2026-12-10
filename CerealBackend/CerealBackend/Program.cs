@@ -37,6 +37,7 @@ builder.Services.AddControllers();
 // Register services:
 var services = builder.Services;
 services.AddScoped<ICerealProductService, CerealProductService>();
+services.AddScoped<IManufacturerService, ManufacturerService>();
 
 // --- Creating the application ---
 var app = builder.Build();
