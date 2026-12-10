@@ -3,6 +3,8 @@ import { getCerealProducts } from './features/cereals/api/cerealsApi'
 import { CerealTable } from './features/cereals/components/CerealTable'
 import type { CerealProduct } from './features/cereals/types'
 import './App.css'
+import { Modal } from './features/filterDialog/components/Modal'
+import { useModal } from './features/filterDialog/hooks/modal'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -26,8 +28,9 @@ function App() {
     }
   }
 
-  return (
+  const filterDialog = useModal()
 
+  return (
     <>
       <section id="center">
         <div>
@@ -36,6 +39,17 @@ function App() {
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => filterDialog.openFilterDialog()}
+        >
+          Set a filter
+        </button>
+        <Modal
+          isOpen={filterDialog.isOpen}
+          onClose={filterDialog.closeFilterDialog}
+        />
+
         <button
           type="button"
           className="counter"
