@@ -9,7 +9,6 @@ import { useModal } from './features/filterDialog/hooks/modal'
 
 
 function App() {
-  const [count, setCount] = useState(0)
   const [cerealProducts, setCerealProducts] = useState<CerealProduct[] | null>(null)
   const [isLoadingCereals, setIsLoadingCereals] = useState(false)
   const [cerealError, setCerealError] = useState<string | null>(null)
@@ -49,7 +48,7 @@ function App() {
         </div>
         <button
           type="button"
-          className="counter"
+          className="button"
           onClick={() => filterDialog.openFilterDialog()}
         >
           Set a filter
@@ -64,14 +63,7 @@ function App() {
 
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-        <button
-          type="button"
-          className="counter"
+          className="button"
           onClick={fetchCerealProducts}
           disabled={isLoadingCereals}
         >
