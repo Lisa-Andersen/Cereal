@@ -8,7 +8,7 @@ afterEach(cleanup)
 const product: CerealProduct = {
   id: 1,
   name: 'Test Cereal',
-  manufacturerId: 2,
+  companyCode: 'k',
   hot: false,
   calories: 110,
   protein: 2,

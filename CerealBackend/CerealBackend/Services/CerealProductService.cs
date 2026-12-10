@@ -13,24 +13,26 @@ public sealed class CerealProductService(CerealDBContext db)
         return await db.Cereals
             .AsNoTracking()
             .OrderBy(cereal => cereal.Id)
-            .Select(cereal => new CerealProductDto(
-                cereal.Id,
-                cereal.Name,
-                cereal.ManufacturerId,
-                cereal.Hot,
-                cereal.Calories,
-                cereal.Protein,
-                cereal.Fat,
-                cereal.Sodium,
-                cereal.Fiber,
-                cereal.Carbo,
-                cereal.Sugars,
-                cereal.Potass,
-                cereal.Vitamins,
-                cereal.Shelf,
-                cereal.Weight,
-                cereal.Cups,
-                cereal.Rating))
+            .Join(db.Manufacturers, cereal => cereal.ManufacturerId, manufacturer => manufacturer.Id,
+                (cereal, manufacturer) => new { Cereal = cereal, Manufacturer = manufacturer })
+            .Select(allInfo => new CerealProductDto(
+                allInfo.Cereal.Id,
+                allInfo.Cereal.Name,
+                allInfo.Manufacturer.CompanyCode,
+                allInfo.Cereal.Hot,
+                allInfo.Cereal.Calories,
+                allInfo.Cereal.Protein,
+                allInfo.Cereal.Fat,
+                allInfo.Cereal.Sodium,
+                allInfo.Cereal.Fiber,
+                allInfo.Cereal.Carbo,
+                allInfo.Cereal.Sugars,
+                allInfo.Cereal.Potass,
+                allInfo.Cereal.Vitamins,
+                allInfo.Cereal.Shelf,
+                allInfo.Cereal.Weight,
+                allInfo.Cereal.Cups,
+                allInfo.Cereal.Rating))
             .ToListAsync(cancellationToken);
     }
 }
