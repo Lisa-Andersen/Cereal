@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getCerealProducts } from './features/cereals/api/cerealsApi'
+import { getManifacturers } from './features/manifacturers/api/manifacturersApi'
 import { CerealTable } from './features/cereals/components/CerealTable'
 import type { CerealProduct } from './features/cereals/types'
 import type { FilterCriteria } from './features/filterDialog/filtering.types'
@@ -12,13 +13,37 @@ function App() {
   const [cerealProducts, setCerealProducts] = useState<CerealProduct[] | null>(null)
   const [isLoadingCereals, setIsLoadingCereals] = useState(false)
   const [cerealError, setCerealError] = useState<string | null>(null)
+  const [availableManufacturerIds, setAvailableManufacturerIds] = useState<number[]>([])
+  const [manufacturerError, setManufacturerError] = useState<string | null>(null)
   const [filterOptions, setSubmittedFilter] = useState<FilterCriteria | null>(null)
 
-  
-  // Before return:
-  const availableManufacturerIds = Array.from(
-    new Set([1,2,3,4]),
-    ).sort((a, b) => a - b)
+  useEffect(() => {
+    let isCancelled = false
+
+    const fetchManufacturers = async () => {
+      try {
+        const manufacturers = await getManifacturers()
+        if (!isCancelled) {
+          setAvailableManufacturerIds(
+            manufacturers.map((manufacturer) => manufacturer.id),
+          )
+        }
+      } catch (error: unknown) {
+        if (!isCancelled) {
+          console.error('Error fetching manufacturers:', error)
+          setManufacturerError(
+            error instanceof Error ? error.message : String(error),
+          )
+        }
+      }
+    }
+
+    void fetchManufacturers()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [])
 
   const fetchCerealProducts = async () => {
     setIsLoadingCereals(true)
@@ -53,6 +78,9 @@ function App() {
         >
           Set a filter
         </button>
+        {manufacturerError && (
+          <p role="alert">Could not load manufacturers: {manufacturerError}</p>
+        )}
         <Modal
           isOpen={filterDialog.isOpen}
           onClose={filterDialog.closeFilterDialog}
