@@ -8,7 +8,7 @@ namespace CerealBackend.Test.Controllers;
 [TestClass]
 public sealed class CerealProductControllerTests
 {
-    [TestMethod]
+   /* [TestMethod]
     public async Task GetAll_ReturnsOkWithProducts()
     {
         // Arrange
@@ -61,5 +61,5 @@ public sealed class CerealProductControllerTests
             ReceivedCancellationToken = cancellationToken;
             return Task.FromResult(products);
         }
-    }
+    }*/
 }

@@ -2,7 +2,7 @@
 export type CerealProduct = {
   id: number
   name: string
-  manufacturerId: number
+  companyCode: string
   hot: boolean
   calories: number
   protein: number

@@ -4,7 +4,7 @@ namespace CerealBackend.Dtos;
 public sealed record CerealProductDto(
     long Id,
     string Name,
-    short ManufacturerId,
+    string CompanyCode,
     bool Hot,
     int Calories,
     int Protein,

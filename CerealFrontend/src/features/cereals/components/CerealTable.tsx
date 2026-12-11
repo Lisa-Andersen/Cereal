@@ -39,7 +39,7 @@ export function CerealTable({ products }: CerealTableProps) {
             <tr key={product.id}>
               <td>{product.id}</td>
               <th scope="row">{product.name}</th>
-              <td>{product.manufacturerId}</td>
+              <td>{product.companyCode}</td>
               <td>{product.hot ? 'Hot' : 'Cold'}</td>
               <td>{product.calories}</td>
               <td>{product.protein}</td>
