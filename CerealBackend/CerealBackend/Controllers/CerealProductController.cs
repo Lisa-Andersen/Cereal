@@ -17,4 +17,11 @@ public sealed class CerealProductController(
         var products = await cerealProductService.GetAllAsync(cancellationToken);
         return Ok(products);
     }
+
+    [HttpPut]
+    public async Task<IActionResult> SetFilter(FilterDto filterDto)
+    {
+        await cerealProductService.SetFilter(filterDto);
+        return Ok();
+    }
 }

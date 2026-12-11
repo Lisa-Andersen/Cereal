@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getCerealProducts } from './features/cereals/api/cerealsApi'
+import { putCerealProducts } from './features/filterDialog/api/filterApi'
 import { getManifacturers } from './features/manifacturers/api/manifacturersApi'
 import { CerealTable } from './features/cereals/components/CerealTable'
 import type { CerealProduct } from './features/cereals/types'
@@ -60,6 +61,16 @@ function App() {
     }
   }
 
+  const setFilter = (criteria: FilterCriteria) => {
+    setSubmittedFilter(criteria)
+    setCerealError(null)
+
+    void putCerealProducts(criteria).catch((error: unknown) => {
+      console.error('Error setting cereal filter:', error)
+      setCerealError(error instanceof Error ? error.message : String(error))
+    })
+  }
+
   const filterDialog = useModal()
 
   return (
@@ -86,7 +97,7 @@ function App() {
           onClose={filterDialog.closeFilterDialog}
           availableManufacturerIds={availableManufacturerIds}
           initialCriteria={filterOptions}
-          onSet={setSubmittedFilter}
+          onSet={setFilter}
         />
 
         <button
@@ -95,7 +106,7 @@ function App() {
           onClick={fetchCerealProducts}
           disabled={isLoadingCereals}
         >
-          {isLoadingCereals ? 'Loading cereals...' : 'Get cereal products'}
+          {isLoadingCereals ? 'Loading cereals...' : 'Refresh cereal products'}
         </button>
         {cerealError && <p role="alert">Could not load cereals: {cerealError}</p>}
         {cerealProducts !== null && <CerealTable products={cerealProducts} />}

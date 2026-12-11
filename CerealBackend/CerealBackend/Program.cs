@@ -38,6 +38,7 @@ builder.Services.AddControllers();
 var services = builder.Services;
 services.AddScoped<ICerealProductService, CerealProductService>();
 services.AddScoped<IManufacturerService, ManufacturerService>();
+services.AddSingleton<IFilterStore, FilterStore>();
 
 // --- Creating the application ---
 var app = builder.Build();

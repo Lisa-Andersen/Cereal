@@ -14,7 +14,7 @@ public sealed class CerealProductServiceTests
     {
         // Arrange
         await using var db = CreateDbContext();
-        var service = new CerealProductService(db);
+        var service = new CerealProductService(db, new FilterStore());
 
         // Act
         var result = await service.GetAllAsync(CancellationToken.None);
@@ -69,9 +69,12 @@ public sealed class CerealProductServiceTests
                 Cups = 0.33m,
                 Rating = 68.402973m
             });
+        db.Manufacturers.AddRange(
+            new ManifacturerModel { Id = 1, CompanyCode = "A", CompanyName = "Alpha" },
+            new ManifacturerModel { Id = 2, CompanyCode = "B", CompanyName = "Beta" });
 
         await db.SaveChangesAsync();
-        var service = new CerealProductService(db);
+        var service = new CerealProductService(db, new FilterStore());
 
         // Act
         var result = await service.GetAllAsync(CancellationToken.None);
@@ -79,9 +82,9 @@ public sealed class CerealProductServiceTests
         // Assert
         CerealProductDto[] expected =
         [
-            new(1, "First Cereal", 1, false, 70, 4, 1, 130,
+            new(1, "First Cereal", "A", false, 70, 4, 1, 130,
                 10m, 5m, 6m, 280, 25, 3, 1m, 0.33m, 68.402973m),
-            new(2, "Second Cereal", 2, true, 80, 2, 1, 100,
+            new(2, "Second Cereal", "B", true, 80, 2, 1, 100,
                 2m, 10m, 5m, 50, 25, 2, 1.2m, 0.75m, 42.5m)
         ];
 
